@@ -94,7 +94,7 @@ def run_python_integration_tests(root_dir, version, test_name, extra_maven_repo,
             print("\nSkipping Python tests in %s\n=====================" % test_file)
             continue
         try:
-            cmd = ["spark-submit",
+            cmd = [os.environ['SPARK_HOME'] + "/bin/spark-submit",
                    "--driver-class-path=%s" % extra_class_path,  # for less verbose logging
                    "--packages", package,
                    "--repositories", repo, test_file]
@@ -367,6 +367,8 @@ def clear_artifact_cache():
 
 
 def run_cmd(cmd, throw_on_error=True, env=None, stream_output=False, **kwargs):
+    from pprint import pprint
+    pprint(cmd)
     cmd_env = os.environ.copy()
     if env:
         cmd_env.update(env)

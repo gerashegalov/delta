@@ -68,6 +68,9 @@ case class IncrementMetric(child: Expression, metric: SQLMetric)
   }
 
   override def evalInternal(input: InternalRow): Any = {
+    // scalastyle:off println
+    System.err.println(s"GERA_DEBUG (delta) CPU IncrementMetric +1L metric=$metric; ${child.simpleString(100)}")
+    // scalastyle:on println
     metric.add(1L)
     child.eval(input)
   }
